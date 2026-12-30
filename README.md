@@ -1,16 +1,20 @@
 # Bioprinted line quality classification
 
-Classifies printed lines as good or defective using OpenCV width features and a random forest.
+Classifies printed lines as good or defective from images.
+
+**Method:** Gaussian blur, Otsu threshold, line width features, random forest.
 
 **Data:** synthetic images generated in the notebook, not real bioprints.
 
-**Results** (5-fold cross-validation recall for defective lines):
+**Evaluation:** 5-fold cross-validation on 300 good and 300 defective images for each setting.
 
-| Width change | Noise 15 | Noise 50 |
+| Width change | Recall (noise 15) | Recall (noise 50) |
 |---|---|---|
 | 30% | 1.00 | 1.00 |
 | 20% | 1.00 | 1.00 |
 | 10% | 0.97 | 0.95 |
 | 5% | 0.58 | 0.64 |
 
-**Limitations:** straight lines, even contrast, defects 30 px long, only recall reported for the stress test, not tested on real images.
+**Limitations:** straight lines; even contrast; fixed defect length; only recall reported; not tested on real images.
+
+**Future work:** report precision, add curved lines and uneven lighting, and test on real printed lines.
